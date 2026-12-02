@@ -39,10 +39,11 @@ public class AuthService {
         repository.deleteByEmail(email);
     }
 
-    public User updateUser(String currentEmail, String newUsername, String newEmail){
+    public User updateUser(String currentEmail, String newUsername, String newEmail, String imageURL){
         User user = repository.findByEmail(currentEmail);
         user.setEmail(newEmail);
         user.setUsername(newUsername);
+        user.setImageURL(imageURL);
         repository.save(user);
         return user;
     }

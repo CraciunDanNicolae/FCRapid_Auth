@@ -12,5 +12,6 @@ import java.util.Optional;
 public class UpdateRequest {
     private String email;
     private String username;
+    private String imageURL;
 
 }

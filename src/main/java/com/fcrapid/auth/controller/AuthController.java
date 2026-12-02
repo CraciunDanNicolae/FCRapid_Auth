@@ -55,7 +55,7 @@ public class AuthController {
             return ResponseEntity.status(401).build();
         }
         String currentEmail = jwtUtil.extractEmail(token);
-        User user = authService.updateUser(currentEmail, request.getUsername(), request.getEmail());
+        User user = authService.updateUser(currentEmail, request.getUsername(), request.getEmail(), request.getImageURL());
         return ResponseEntity.ok(new AuthResponse(user.getId(), jwtUtil.generateToken(user.getEmail()), user.getEmail(), user.getUsername(), user.getImageURL()));
     }
 
